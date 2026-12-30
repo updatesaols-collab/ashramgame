@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Ashram Jeep</title><style>/*CSS*/</style></head>
+<body class="intro">
+<canvas id="c" aria-label="Ashram Jeep game view"></canvas>
+<div id="hud">
+  <section id="task" aria-live="polite"><b></b><span></span><i></i></section>
+  <div id="stats"><div><b id="clock"></b><span>time</span></div><div><b id="dn">0/108</b><span>diyas</span></div><div><b id="kmh">0</b><span>km/h</span></div><b id="limit" title="Speed limit">25</b></div>
+  <div id="calm"><span id="calml">Calm</span><div><i></i></div></div>
+  <canvas id="mini"></canvas>
+  <nav><button data-k="KeyM">Map <kbd>M</kbd></button><button data-k="KeyP">Places <kbd>P</kbd></button><button data-k="KeyB">Breathe <kbd>B</kbd></button><button data-k="KeyF">Photo <kbd>F</kbd></button><button data-k="KeyJ">Photos <kbd>J</kbd></button><button data-k="KeyC">View <kbd>C</kbd></button><button data-k="KeyT" class="free">Time <kbd>T</kbd></button><button data-k="KeyL" class="free">Festival <kbd>L</kbd></button><button data-k="KeyN" id="snd">Sound <kbd>N</kbd></button><button data-k="Slash">Help <kbd>?</kbd></button></nav>
+  <div id="stop"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle id="ring" cx="30" cy="30" r="25"/></svg><span>Stop here</span></div>
+</div>
+<div id="say" aria-live="polite"><b></b><span></span></div><div id="flash"></div>
+<div id="toast" role="status"><b></b><span></span></div>
+<div id="breath"><div></div><span></span></div>
+<div id="card" role="dialog"><h2></h2><p></p><small></small><button></button></div>
+<div id="bigmap" class="panel"><header><h2>Ashram map</h2><button data-close>Close</button></header><canvas></canvas><footer>West is up, as on the visitor map. Not to scale.</footer></div>
+<div id="places" class="panel"><header><h2>Places <em id="pcount"></em></h2><button data-close>Close</button></header><ul id="stamps"></ul></div>
+<div id="photos" class="panel"><header><h2>Photos</h2><button data-close>Close</button></header><div id="album"></div></div>
+<div id="help" class="panel"><header><h2>How to drive</h2><button data-close>Close</button></header><dl><dt>W A S D or arrows</dt><dd>Drive and steer</dd><dt>Space</dt><dd>Handbrake</dd><dt>H</dt><dd>Horn. Keep it quiet near the meditation halls</dd><dt>Limits</dt><dd>25 on campus, 15 near the halls, 40 on public roads. Security gives two warnings, then stops you</dd><dt>B</dt><dd>Stop and breathe to restore calm</dd><dt>F / J</dt><dd>Take a photo, open your photos</dd><dt>C</dt><dd>Change view. Drag on the screen to look around</dd><dt>T / L</dt><dd>Change time, or start the festival evening, once all seva is done</dd><dt>R</dt><dd>Return to the nearest road</dd><dt>M / P / N</dt><dd>Map, places, sound</dd></dl><p class="row"><button id="gfx"></button><button id="reset">Start over from the first seva</button></p></div>
+<div id="touch"><div id="wheel" aria-label="Slide to steer"><i></i></div><div><button data-t="brake" aria-label="Brake or reverse">Brake</button><button data-t="gas" aria-label="Accelerate">Go</button></div></div>
+<main id="title"><h1>Ashram Jeep</h1><p>One open jeep, one gentle day of seva, and the whole Bangalore Ashram to wander.</p><button id="go" disabled>Loading the campus…</button><small id="keys">W A S D or arrow keys to drive</small></main>
+<script>/*JS*/</script></body></html>

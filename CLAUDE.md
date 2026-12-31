@@ -26,9 +26,9 @@ An open-jeep driving game set in the Art of Living Bangalore Ashram. The game is
 - Heights are the easiest thing to break. See `docs/EDITING-GUIDE.md`.
 
 ## Content rules
-- Guards and warnings are part of the game. The jeep must never hit a person: driving at someone makes it slam to a stop, they jump back, and there is a warning or a fine.
-- Temples are shown from outside only; deities are not modelled, except the small Ganapati murti at Kashyapa Hall that the owner asked for.
-- Use only an official photo of Gurudev, unaltered. Use the Art of Living logo only where the owner asks, from the official file and unaltered. So far: the jeep's spare wheel (`assets/aol-logo.png`).
+- Guards and warnings are part of the game. The jeep must never hit a person: driving at someone makes it slam to a stop, they jump back, and there is a warning. Fines are switched off for now, by the owner's wish (`RULES` in `src/fines.js`).
+- Temples are shown from outside and deities are not modelled, except where the owner asked: the Shiva temple can be entered to offer water, Vishalakshi Mantap can be entered to meditate, and there are Ganapati murtis at Kashyapa Hall and in the Gurukul temple. The five rooms in `src/halls.js` can also be entered. Shakti Kutir opens only with an appointment. Do not model Gurudev: the darshan scene shows a closed car.
+- Use only an official photo of Gurudev, unaltered. It is on the Gate 5 board, in Reception and on the appointment card. Use the Art of Living logo only where the owner asks, from the official file and unaltered. So far: the jeep's spare wheel (`assets/aol-logo.png`).
 - No picking flowers or feeding animals. Campus speed limits and fines are game rules, not ashram facts.
 - Do not invent facts or names. If unsure, add it to `docs/OPEN-QUESTIONS.md`.
 - This repository is public. Never commit passwords, email addresses or private details.

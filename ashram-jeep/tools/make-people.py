@@ -423,6 +423,15 @@ seated(62,0); [reach(s,(.10,-.31,hz+.13),(-.25,-1,-.12),(-1,0,0)) for s in 'lr']
 q=curl('l',34)|curl('r',34); st0=st; st={**st,**q}; seated(62,0); [reach(s,(.165/SC,-.255/SC,hz+.235/SC),(-.45,-.55,.6),(-.5,0,1),(.9,.1,-.6)) for s in 'lr']; snap('drive'); st=st0
 pose(st); [reach(s,(.16,-.34,zw+.10),(-.2,-1,-.05),(-1,0,0)) for s in 'lr']; snap('serve')
 pose(st); reach('l',(.045,chest-.055,zhip+.10),(-.8,-.1,-.5),(0,-.2,1)); reach('r',(.03,chest-.075,zhip+.115),(-.8,-.1,-.5),(0,-.2,1)); snap('easy')
+# cross-legged on the floor with hands on the knees, and holding a small pot forward with both hands
+r=dict(st); [r.pop(k+s,None) for k in('thigh_','calf_','foot_') for s in 'lr']; pose(r,(0,0,-(zhip-.115/SC)))
+for s in 'lr': sg=1 if s=='l' else -1; aim('thigh_'+s,Vector((sg*.74,-.66,-.10))); aim('calf_'+s,Vector((-sg*.95,-.28,-.10 if s=='l' else .02))); aim('foot_'+s,Vector((-sg*.8,-.45,-.25)))
+[reach(s,(.33/SC,-.22/SC,zhip+.045/SC),(.35,-.9,-.22),(-1,0,0)) for s in 'lr']; snap('lotus')
+pose(st); [reach(s,(.065,-.40,sh.z-.10),(-.35,-1,.05),(0,.1,1)) for s in 'lr']; snap('pour')
+if NAME in('kurta','shirt','salwar'): # yoga: the tree pose, one foot against the other leg, palms together overhead
+    q={k:v for k,v in st.items() if k not in('thigh_r','calf_r','foot_r')}; pose({**q,**{k:[] for k in curl('l',0)},**{k:[] for k in curl('r',0)}})
+    aim('thigh_r',Vector((-.80,-.42,-.55))); aim('calf_r',Vector((.93,.30,-.42))); aim('foot_r',Vector((.10,-.25,-1)))
+    [reach(s,(.022,-.02,ez+.36),(-.02,0,1),(0,1,0),(1,.1,.2)) for s in 'lr']; snap('tree')
 if FIT=='guard':
     pose({**st,**{k:[] for k in curl('r',0)}}); reach('r',(.20,-.36,sh.z+.10),(0,-.05,1),(-1,0,0),(.9,.0,-.5)); snap('halt'); pose({**st,**{k:[] for k in curl('r',0)}}); reach('r',(.150,-.115,ez+.005),(-.75,-.12,.45),(0,-1,-.2),(1,.0,-.25)); snap('salute')
 # ---- write

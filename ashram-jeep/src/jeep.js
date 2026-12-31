@@ -12,17 +12,19 @@ const CARGO = {
   prasad(B) { for (const [x, z, s] of [[-.38, -.95, 1], [.38, -.95, 1.1], [.42, .05, .85]]) { B.cyl(.3 * s, .26 * s, .5 * s, STEEL, x, .95, z, { seg: 18, mat: 'gold' }); B.cyl(.32 * s, .32 * s, .06, '#efede8', x, .95 + .5 * s, z, { seg: 18 }); B.sph(.06, '#efede8', x, 1.05 + .5 * s, z, { seg: 6 }); } },
   hay(B) { for (const [x, y, z] of [[-.4, .92, -.95], [.4, .92, -.95], [0, 1.4, -.98]]) { B.box(.75, .46, .75, '#d9b84f', x, y, z); B.box(.77, .48, .06, '#9b7a2c', x, y - .01, z - .2); B.box(.77, .48, .06, '#9b7a2c', x, y - .01, z + .2); } },
   mats(B) { for (let i = 0; i < 9; i++) { const c = ['#7a5aa8', '#2f8a8a', '#d9577d'][i % 3]; B.cyl(.11, .11, 1.1, c, 0, 1.03 + (i / 3 | 0) * .2, -.68 - (i % 3) * .24, { rz: 1.5708, seg: 14 }); } },
+  chai(B) { B.cyl(.12, .14, .34, STEEL, .42, .95, .08, { seg: 18, mat: 'dome' }); B.cyl(.07, .12, .08, '#b9b6ae', .42, 1.29, .08, { seg: 14, mat: 'dome' }); for (let i = 0; i < 4; i++) B.cyl(.045, .035, .08, '#c9773f', .25 + i * .1, .95, -.12, { seg: 10 }); },
+  bag(B) { B.sph(.3, '#c9a56b', 0, 1.18, -.95, { s: [1, .95, .85], seg: 14 }); B.cyl(.07, .14, .16, '#b08d55', 0, 1.42, -.95, { seg: 10 }); },
   slipper(B) { for (const s of [-1, 1]) { B.rbox(.11, .035, .28, .015, '#2f6fb0', .4 + s * .07, .95, .1); B.tube([[.4 + s * .07 - .05, .97, .1], [.4 + s * .07, 1.03, .16], [.4 + s * .07 + .05, .97, .1]], .012, '#f2c14e'); } },
   lamps(B) { for (let i = 0; i < 6; i++) { const x = (i % 3 - 1) * .42, z = -.75 - (i / 3 | 0) * .45; B.cyl(.14, .07, .12, '#c98230', x, .95, z, { seg: 10, mat: 'gold' }); B.sph(.07, '#ffd27a', x, 1.13, z, { s: [.7, 1.5, .7], seg: 7, mat: 'lamp' }); } },
 };
 // passengers: which person, then the seat
-const RIDERS = { elders: [[4, .42, .92, .02], [5, -.42, .92, -.95]], students: [[0, .42, .92, .02], [8, -.45, .92, -.95], [6, 0, .92, -1], [0, .45, .92, -.95]], visitor: [[9, .4, .94, .02]], guests: [[3, .42, .92, .02], [10, -.42, .92, -.95], [1, .4, .92, -.95]] };
+export const RIDERS = { elders: [[4, .42, .92, .02], [5, -.42, .92, -.95]], students: [[0, .42, .92, .02], [8, -.45, .92, -.95], [6, 0, .92, -1], [0, .45, .92, -.95]], visitor: [[9, .4, .94, .02]], guests: [[3, .42, .92, .02], [10, -.42, .92, -.95], [1, .4, .92, -.95]] };
 export function createJeep(scene) {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
   const B = new Builder(), p = { mat: 'paint' }, CH = { mat: 'dome' };
   jeepBody(B);
   for (let i = 0; i < 33; i++) { const t = i / 32 * 2 - 1; for (let k = 0; k < 2; k++) B.sph(.05, (i + k) % 3 ? '#ff9d1e' : '#ffe14a', t * .5, 1.12 - (1 - t * t) * .2 + k * .045, 1.9 + (1 - t * t) * .03 + k * .018, { seg: 6, seg2: 5 }); }
-  rider(body, 0, -.4, .94, .02, 'drive'); { const s = tyre(1).geometry(); s.scale(.96, .96, .96); s.rotateX(-Math.PI / 2); s.translate(.1, 1.0, -1.985); const m = new THREE.Mesh(s, M.rubber); m.castShadow = m.receiveShadow = true; body.add(m); }; body.add(B.build());
+  const driver = rider(body, 0, -.4, .94, .02, 'drive'); { const s = tyre(1).geometry(); s.scale(.96, .96, .96); s.rotateX(-Math.PI / 2); s.translate(.1, 1.0, -1.985); const m = new THREE.Mesh(s, M.rubber); m.castShadow = m.receiveShadow = true; body.add(m); }; body.add(B.build());
   const plate = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#fdfdf5'; g.fillRect(0, 0, w, h); g.strokeStyle = '#222'; g.lineWidth = 5; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = '#1b1b1b'; g.font = '700 42px "Arial Narrow",Arial,sans-serif'; g.textAlign = 'center'; g.fillText('SEVA 108', w / 2, 47); }); for (const [z, r] of [[2.085, 0], [-1.995, Math.PI]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.52, .13), new THREE.MeshStandardMaterial({ map: plate, color: '#c4c4c0' })); m.position.set(0, z > 0 ? .5 : .475, z); m.rotation.y = r; body.add(m); }
   { // official Art of Living logo, unaltered, on the white disc of the spare wheel
     const tex = canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); }), img = new Image();
@@ -31,6 +33,8 @@ export function createJeep(scene) {
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.34, .7), new THREE.MeshPhysicalMaterial({ color: 0xcfe8ee, transparent: true, opacity: .2, roughness: .05, side: 2 })); glass.position.set(0, 1.5, .4); glass.rotation.x = -.2; body.add(glass);
   const steer = new THREE.Mesh(new THREE.TorusGeometry(.19, .025, 7, 20), new THREE.MeshStandardMaterial({ color: 0x2b2623 })); steer.position.set(-.42, 1.19, .27); steer.rotation.order = 'XYZ'; body.add(steer);
   const cargo = {}; for (const k in CARGO) { const b = new Builder(); CARGO[k](b); cargo[k] = b.build(); cargo[k].visible = false; body.add(cargo[k]); } for (const k in RIDERS) { const g = cargo[k] = new THREE.Group(); for (const [i, x, y, z] of RIDERS[k]) rider(g, i, x, y, z); g.visible = false; body.add(g); }
+  { const g = cargo.party = new THREE.Group(); g.visible = false; body.add(g); }
+  const deck = [B => { for (let i = 0; i < 40; i++) { const a = i / 39, x = (a - .5) * 1.4; B.sph(.045, i % 3 ? '#ff9d1e' : '#fff6ee', x, 1.93 - Math.sin(a * Math.PI * 4) ** 2 * .1, .36, { seg: 6, seg2: 4 }); } }, B => { B.cyl(.03, .075, .11, '#d9a441', .55, 1.0, 1.98, { seg: 12, mat: 'gold' }); B.sph(.03, '#d9a441', .55, .99, 1.98, { seg: 7, mat: 'gold' }); }, B => { for (const s of [-1, 1]) { B.cyl(.012, .012, 1.3, '#c9ccd0', s * .78, .95, -1.9, { seg: 6 }); const f = new THREE.Shape(); f.moveTo(0, 0); f.lineTo(-.55, -.17); f.lineTo(0, -.36); f.closePath(); B.put(new THREE.ShapeGeometry(f), '#f2821b', s * .78, 2.22, -1.9, { ry: Math.PI / 2, mat: 'two' }); } }, B => { for (let i = 0; i < 13; i++) B.sph(.035, ['#ffd27a', '#ff9a4a', '#fff3d0'][i % 3], (i / 12 - .5) * 1.34, 1.9 + Math.abs(i % 2) * .03, -.62, { seg: 7, seg2: 5, mat: 'lamp' }); }].map(f => { const b = new Builder(); f(b); const g = b.build(); g.visible = false; body.add(g); return g; });
   const WB = tyre(), wg = WB.build(); wg.children.forEach(m => m.geometry.rotateZ(Math.PI / 2));
   const wheels = [[-.82, 1.2], [.82, 1.2], [-.82, -1.2], [.82, -1.2]].map(([x, z]) => { const h = new THREE.Group(), w = wg.clone(); h.add(w); h.position.set(x, .42, z); root.add(h); return { h, w, x, z }; });
   const beam = new THREE.SpotLight(0xffe2b0, 0, 60, .55, .6, 1.2); beam.position.set(0, 1, 1.9); beam.target.position.set(0, -.6, 14); root.add(beam, beam.target);
@@ -41,6 +45,9 @@ export function createJeep(scene) {
   const mg = new THREE.PlaneGeometry(.22, 1); mg.rotateX(-Math.PI / 2); const marks = new THREE.InstancedMesh(mg, new THREE.MeshBasicMaterial({ color: 0x2a1d16, transparent: true, opacity: .28, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -20 }), 400); marks.frustumCulled = false; marks.renderOrder = 2; const O = new THREE.Object3D(); O.position.y = -99; O.updateMatrix(); for (let i = 0; i < 400; i++) marks.setMatrixAt(i, O.matrix); scene.add(marks); let mi = 0;
   const J = { root, pos: root.position, heading: Math.PI, vx: 0, vz: 0, vy: 0, u: 0, w: 0, st: 0, gear: 1, sp: [0, 0, 0, 0, 0, 0], onRoad: true, bump: 0, jolt: 0, air: false, cargoName: null,
     place(x, z, h) { this.pos.set(x, height(x, z) + .1, z); this.heading = h; this.vx = this.vz = this.vy = 0; this.boost = 0; q.setFromAxisAngle(up, h); root.quaternion.copy(q); },
+    seat(ids) { const g = cargo.party; g.clear(); ids.forEach((i, n) => rider(g, i, ...[[.42, .92, .02], [-.42, .92, -.95], [.4, .92, -.95]][n % 3])); this.carry('party'); },
+    park() { this.vx = this.vz = this.vy = this.u = this.w = this.boost = this.acc = 0; dl.fill(0); da.fill(0); dg.attributes.a.needsUpdate = true; beam.intensity = 0; driver.visible = false; }, unpark() { driver.visible = true; },
+    deck(n) { deck.forEach((g, i) => { g.visible = n > i; }); },
     carry(k) { for (const c in cargo) cargo[c].visible = c === k; this.cargoName = k; },
     update(dt, inp, night) {
       const P = this.pos; let fx = Math.sin(this.heading), fz = Math.cos(this.heading), u = this.vx * fx + this.vz * fz, w = this.vx * fz - this.vz * fx; const u0 = u;

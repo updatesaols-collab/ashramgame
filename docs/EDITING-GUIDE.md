@@ -6,6 +6,15 @@
 |---|---|
 | Roads, gates, buildings, place facts | `shared/ashram-map.js` |
 | Buildings, signs, walls, parking | `ashram-jeep/src/campus.js` |
+| Bistro, lake steps, Mantap platform, Sumeru garden, Gurukul and its temple; outdoor seats (`spots`) | `src/places.js` |
+| Annapoorna, Reception, Mahalakshmi and Anugraha Mantaps, yoga school, Gaushala, Chowk pavilion, Radha Kunj garden | `src/landmarks.js` |
+| Dining hall, Dhyan Mandir, Reception, yoga hall, upper cafe (inside) | `src/halls.js`, built when first entered |
+| Elephants, horses, birds | `src/animals.js` (yards: `YARDS` in the map file) |
+| Seva points, ranks, jeep decorations, goals, what an appointment needs | `src/rewards.js` |
+| People who wave for help, groups crossing | `src/happenings.js` |
+| Gurudev's car passing, and how often | `src/darshan.js` |
+| Rooms you can enter: Mantap, Shiva temple, Dhyan Mandir roof (its bridges: `ROOF_WAYS` in the map file) | `src/rooms.js` |
+| Walking, getting down and getting in | `src/walk.js` |
 | Land heights, road surfaces, Setu Bridge | `src/ground.js` |
 | Trees, jungle, hedges | `src/nature.js` |
 | Where people and animals go | `src/people.js` |
@@ -18,10 +27,10 @@
 | Window frames, shared materials | `src/util.js` |
 | Flower beds, lotus pads | `src/nature.js` |
 | Guards, barriers, moving gates, speed limits | `src/security.js` |
-| Warnings, fines, stars and their amounts | `src/fines.js` |
+| Warnings, fines, stars and their amounts | `src/fines.js`. Fines are off for now: `RULES.fines = true` brings them back (also restore the help text in `src/index.html`) |
 | Grass near the jeep; soft shade and sunbeams | `src/meadow.js`, `src/cinema.js` |
 | Shuttles, van, buses | `src/traffic.js` |
-| Sevas and what people say | `src/missions.js` |
+| Sevas, lifts, tour stops and what people say | `src/missions.js` |
 | Jeep and driving feel | `src/jeep.js` |
 | Sky, sound, festival, screens | `src/sky.js`, `audio.js`, `festival.js`, `ui.js`, `index.html`, `style.css` |
 | Shapes for building models | `src/util.js` |
@@ -53,6 +62,12 @@ Helpers: `facade(text, px, py, ry, w, up)` for a name sign, `gate(B, x, z, ry, s
 
 **Change the Gate 5 photo.** Replace `ashram-jeep/assets/gurudev.jpg` and build. Without the file, the board shows a lotus.
 
+**Add a seva.** Add an entry to `MISSIONS` in `src/missions.js`; the notes at the top explain the steps. `enter`, `inside`, `serve` and `exit` are for sevas inside a room. It appears on the choice screen by itself.
+
+**Add a place to sit.** Push `{ x, y, z, h, r, act, label }` to `spots` in `src/places.js`. `h` is the way the person faces. Keep a clear path to it, or the `walk` test fails.
+
+**Sound.** There is no background music, by the owner's wish. `src/audio.js` holds the pop-up, vehicle and nearby-place sounds.
+
 ## Heights
 
 `shapeLand()` in `ground.js` works in this order, and later steps win:
@@ -81,14 +96,16 @@ Tips:
 
 | Test | What it proves |
 |---|---|
-| `seva` | An autopilot can finish all ten sevas |
+| `seva` | An autopilot can finish all fifteen sevas, driving and walking |
+| `walk` | Every door, seat and the choice screen work; old saved games open; the jeep never touches seated people |
 | `drive` | The main routes are drivable without getting stuck |
 | `security` | Warnings and the stop work; the jeep never enters a person |
-| `fines` | A warning first, then fines, then the jeep is held; braking for people is never punished |
-| `traffic` | Shuttles, van and buses keep moving |
+| `fines` | With fines off, only warnings. With fines on, a warning, then fines, then the jeep is held. Braking for people is never punished |
+| `traffic` | Shuttles, van, buses, cars and scooters keep moving |
+| `events` | Darshan, a wave for help, a group crossing, and the Shakti Kutir gate with and without an appointment |
 | `terrain` | No broken shapes or heights |
 | `touch` | Phone controls respond |
 
 `photo` and `height` are tools, not tests. Pictures go to `tests/out/`. If Chrome is somewhere unusual, set `CHROME=/path/to/chrome`.
 
-Not covered: sound by ear, a real phone, and frame rate since the jungle grew.
+Not covered: sound by ear, a real phone, and frame rate. Compare speed with an older build on the same computer, taking turns: the numbers change a lot with what else is running.

@@ -14,14 +14,15 @@ function model(name) {
   const m = { h, lods, fr: take(Int16Array, h.frames * h.joints * 12), made: new Map() }; models.set(name, m); return m;
 }
 // one pose as a finished shape
-function shape(name, pose, k, far) {
-  const m = model(name), key = pose + k + (far ? 'f' : 'n'); if (m.made.has(key)) return m.made.get(key);
+const shoeless = (l) => { if (l.bare) return l.bare; const o = [], q = 65535 / 1024, on = i => { const u = l.uv[i * 2] / q, v = l.uv[i * 2 + 1] / q; return u >= 352 && u <= 384 && v >= 464 && v <= 496; }; for (let i = 0; i < l.ix.length; i += 3) if (!(on(l.ix[i]) && on(l.ix[i + 1]) && on(l.ix[i + 2]))) o.push(l.ix[i], l.ix[i + 1], l.ix[i + 2]); return l.bare = new THREE.BufferAttribute(new Uint16Array(o), 1); }; // indoors the sandals come off
+function shape(name, pose, k, far, bare) {
+  const m = model(name), key = pose + k + (far ? 'f' : 'n') + (bare ? 'b' : ''); if (m.made.has(key)) return m.made.get(key);
   const l = m.lods[far ? 1 : 0], M = m.fr, o = (m.h.poses[pose][0] + k) * m.h.joints * 12, P = new Float32Array(l.v * 3), N = new Int8Array(l.v * 4), a = 4 / 32767, b = 2.5 / 32767;
   for (let i = 0; i < l.v; i++) {
     const x = l.pos[i * 4] * b, y = l.pos[i * 4 + 1] * b, z = l.pos[i * 4 + 2] * b, n0 = l.nor[i * 4], n1 = l.nor[i * 4 + 1], n2 = l.nor[i * 4 + 2];
     for (let r = 0; r < 3; r++) { let p = 0, n = 0; for (let q = 0; q < 4; q++) { const w = l.w[i * 4 + q]; if (!w) break; const e = o + l.j[i * 4 + q] * 12 + r * 4, s = w / 255 * a; p += s * (M[e] * x + M[e + 1] * y + M[e + 2] * z + M[e + 3]); n += s * (M[e] * n0 + M[e + 1] * n1 + M[e + 2] * n2); } P[i * 3 + r] = p; N[i * 4 + r] = Math.max(-127, Math.min(127, n)); }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('uv', l.uvA); g.setIndex(l.ixA); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .85, 0), 1.25); m.made.set(key, g); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('uv', l.uvA); g.setIndex(bare ? shoeless(l) : l.ixA); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .85, 0), 1.25); m.made.set(key, g); return g;
 }
 
 // Clothes. a: main cloth, a2: its second colour, b: sari end, dupatta or shawl, c: blouse or trousers, g: thread, sk: skin, hr: hair
@@ -50,7 +51,7 @@ const pictures = new Map(), picture = n => pictures.get(n) || (pictures.set(n, n
 async function work() { if (busy) return; busy = true; while (queue.length) { const [name, w, m] = queue.shift(); try { const t = new THREE.CanvasTexture(dye(await picture(name), w)); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; m.map = t; m.color.set(0xffffff); m.needsUpdate = true; } catch (e) { console.warn('person picture', name, e); } await new Promise(r => setTimeout(r)); } busy = false; }
 function material(key, name, w) { if (!skins.has(key)) { const m = new THREE.MeshStandardMaterial({ color: w.a, roughness: .7, alphaTest: .35, side: THREE.DoubleSide }); skins.set(key, m); queue.push([name, w, m]); work(); } return skins.get(key); }
 
-const kit = (key, [name, w]) => ({ name, woman: /sari|amma|salwar/.test(name), sari: /sari|amma/.test(name), get mat() { return material(key, name, w); }, g: (pose, k = 0, far = false) => shape(name, pose, k, far), hip: pose => model(name).h.hip[pose] });
+const kit = (key, [name, w]) => ({ name, woman: /sari|amma|salwar/.test(name), sari: /sari|amma/.test(name), get mat() { return material(key, name, w); }, g: (pose, k = 0, far = false, bare = false) => shape(name, pose, k, far, bare), hip: pose => model(name).h.hip[pose] });
 export const FOLK = WEAR.map((w, i) => kit(i, w)), GUARDS = FORCE.map((w, i) => kit('g' + i, w));
 export const folk = i => FOLK[i % FOLK.length];
 

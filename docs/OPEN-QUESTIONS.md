@@ -12,18 +12,16 @@ When one is answered, fix the game, update `ASHRAM-LAYOUT.md` and delete the lin
 - Is the building after Vasuki called Adishesha?
 - Is "Vasista" spelled correctly, and how many floors does it have?
 - What is the residence opposite Mahalakshmi Mantap called?
-- Is Mahalakshmi Mantap an open mantap or a closed hall? It is a closed hall now.
 - Is VVKI near Gate 1?
 
 ## Gates and walls
 - Which other gates are white iron? Gates 2, 4, 7, Aparna and others still have an arch.
 - What does the real compound wall look like?
-- Is Vishala Bistro entered from the main road or from inside?
-- Is Gate 6 in use, and where?
 
 ## Public road past Gate 4
 - Where does the open side road go?
 - Where is the Gurukul entrance?
+- In the Gurukul, are Vedabhavanam, the two-storey hall with arches and the tiled pavilion behind the temple, as built?
 - What comes after Gaushala Gate?
 - What is to the left and right inside Aparna Gate?
 - Is the green-roofed Vishala Express & AOL Store next to the kitchen?
@@ -37,8 +35,17 @@ When one is answered, fix the game, update `ASHRAM-LAYOUT.md` and delete the lin
 - Which other buildings are attached to Madhurya?
 - What is the office under the amphitheatre called?
 - Is "Kashyapa" spelled correctly?
-- Is the formal garden real? (The visitor map shows the Ashram Plants Shop and the lake domes.)
+- On the satellite picture the Radha Kunj lake looks much larger than in the game. Should it grow?
 - Decoration added without a reference: marigold beds at Gate 5 and the name boards, flowers round Vishalakshi Mantap and the buildings, small lamps round the Mantap's base, lotus pads on both lakes, lattice screens on the Annapoorna hall wall. Keep them?
+
+## From the official map
+- On the map but not built: Laundry Workshop, Parashara, Open Gym, Narayana Hall, Ecokranti, Meditation Hall beside the store, Aditya Gate, Annapoorna Gate 1. Do they still exist?
+- Which side of Annapoorna is the porch on?
+- Where exactly does Shakti Kutir stand? The place in the game is a guess. Is it fine to show its position in a public game?
+
+## Inside buildings
+- Which side of Vishalakshi Mantap do visitors enter from?
+- Are visitors allowed on the roof garden and in every place the game lets them walk?
 
 ## Later ideas
 - Hindi and Kannada text (on hold).

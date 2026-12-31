@@ -1,6 +1,6 @@
 // Speeding gets warnings and then a stop; the jeep can never drive into a person.
 import {open,D,finish} from './lib.mjs';const [b,g]=await open({width:900,height:560});
-const r1=await g.evaluate(()=>{const G=__game,J=G.J,o=[];G.manual=true;G.S.m=99;document.querySelector('#go').click();
+const r1=await g.evaluate(()=>{const G=__game,J=G.J,o=[];G.manual=true;document.querySelector('#go').click();G.choose([]);
 const N=G.nodes;let mx=0,w='';for(const n of N)for(const [j,d] of n.e){if(d<2||N[j].r!==n.r)continue;const s=Math.abs(N[j].y-n.y)/d;if(s>mx){mx=s;w=n.r.name+' '+(n.x/.6+1000|0)+','+(n.z/.6+740|0)}}o.push('steepest '+(mx*100).toFixed(0)+'% '+w);
 // 1. speeding: foot down along the main avenue, back and forth
 const card=document.querySelector('#card');let warn=[],caught=0;J.place(360,-4,-1.57);let last=0;for(let i=0;i<30*200&&!caught;i++){G.keys.KeyW=1;if(J.pos.x<20)J.place(360,-4,-1.57);G.hour=10;G.sim(1/30);if(G.guard.strikes!==last){last=G.guard.strikes;warn.push(last+'@'+(i/30).toFixed(0)+'s: '+document.querySelector('#say span').textContent)}if(card.classList.contains('on')){caught=1;warn.push('CAUGHT@'+(i/30).toFixed(0)+'s '+card.innerText.replace(/\n+/g,' | '))}}o.push(...warn);G.keys.KeyW=0;return o.join('\n')});console.log(r1);

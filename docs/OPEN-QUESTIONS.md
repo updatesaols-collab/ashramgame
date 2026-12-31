@@ -37,8 +37,12 @@ When one is answered, fix the game, update `ASHRAM-LAYOUT.md` and delete the lin
 - Which other buildings are attached to Madhurya?
 - What is the office under the amphitheatre called?
 - Is "Kashyapa" spelled correctly?
-- Are the plant nursery, formal garden and lake domes real?
+- Is the formal garden real? (The visitor map shows the Ashram Plants Shop and the lake domes.)
+- Decoration added without a reference: marigold beds at Gate 5 and the name boards, flowers round Vishalakshi Mantap and the buildings, small lamps round the Mantap's base, lotus pads on both lakes, lattice screens on the Annapoorna hall wall. Keep them?
 
 ## Later ideas
 - Hindi and Kannada text (on hold).
 - Test sound and speed on real phones.
+- Building details added without a reference: roof ridges and gutters, wall panels, rain pipes, curtains, light weathering. Do they suit the real buildings?
+- The guards' light blue shirt, navy trousers and cap are a guess. What is the real uniform?
+- What do the real ashram bus, van and buggies look like?

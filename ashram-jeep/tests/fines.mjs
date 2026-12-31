@@ -1,0 +1,10 @@
+// Driving at people: a warning, then fines, then the jeep is held at Reception. Careful driving earns stars and money off.
+import {open,D,finish} from './lib.mjs';const [b,g]=await open({width:1280,height:720});
+const r=await g.evaluate(()=>{const G=__game,J=G.J,S=G.S,k=G.keys,o=[],card=document.querySelector('#card'),txt=()=>card.querySelector('h2').textContent,ok=()=>card.querySelector('button').click();G.manual=true;document.querySelector('#go').click();ok();
+const P=[];G.scene.traverse(m=>{if(m.userData.person)P.push(m)});
+const charge=brake=>{const due=S.dues,slip=S.slips;for(let n=0;n<P.length;n++){const q=P[n].position;for(let a=0;a<6;a++){G.guard.reset();S.dues=due;S.slips=slip;J.place(q.x+Math.sin(a)*16,q.z+Math.cos(a)*16,Math.atan2(-Math.sin(a),-Math.cos(a)));J.vx=-Math.sin(a)*9;J.vz=-Math.cos(a)*9;J.u=9;for(let i=0;i<75;i++){k.KeyW=brake?0:1;k.KeyS=brake?1:0;G.sim(1/30);if(card.classList.contains('on')){k.KeyW=k.KeyS=0;return txt()}}}if(brake&&n>6)break}k.KeyW=k.KeyS=0;return 'none'};
+o.push('braking: '+charge(1));o.push('first: '+charge(0)+' dues '+S.dues+' slips '+S.slips);const near=Math.min(...P.map(m=>Math.hypot(m.position.x-J.pos.x,m.position.z-J.pos.z)));ok();
+for(let i=0;i<200;i++)G.sim(1/30);o.push('second: '+charge(0)+' dues '+S.dues);G.draw(.03);G.draw(.03);window.__next=()=>{ok();for(let i=0;i<200;i++)G.sim(1/30);o.push('third: '+charge(0)+' dues '+S.dues);ok();o.push('then: '+txt());ok();o.push('after: dues '+S.dues+' step '+G.step+' at '+(J.pos.x/.6+1000|0)+','+(J.pos.z/.6+740|0)+' card '+txt());ok();return o.join('\n')};return near.toFixed(1)});
+await new Promise(r=>setTimeout(r,500));await g.screenshot({path:D+'fine.png'});const s=await g.evaluate(()=>__next());console.log('closest person after the stop',r+'m\n'+s);
+await g.evaluate(()=>{const G=__game;for(let i=0;i<20;i++)G.sim(1/30);G.S.dues=500;G.S.slips=1;G.setView(0);for(let i=0;i<4;i++)G.draw(.03)});await new Promise(r=>setTimeout(r,500));await g.screenshot({path:D+'controls.png'});
+finish(b,/braking: none/.test(s)&&/first: Stop/.test(s)&&/second: ₹500/.test(s)&&/then: The jeep is held/.test(s)&&/after: dues 0/.test(s));

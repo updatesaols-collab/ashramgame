@@ -1,6 +1,6 @@
 # ashramgame
 
-A gentle open-jeep driving game set in the Art of Living International Center, Bangalore. Drive the campus, do ten small sevas, collect 108 diyas, and mind the security guards if you go too fast.
+A gentle open-jeep driving game set in the Art of Living International Center, Bangalore. Drive the campus, do ten small sevas, collect 108 diyas, and mind the security guards: speeding or driving at people brings warnings, then fines.
 
 **Play:** download this repository and open `ashram-jeep/dist/index.html` in a browser. It is one file and works offline, on computers and phones.
 
@@ -8,7 +8,7 @@ A gentle open-jeep driving game set in the Art of Living International Center, B
 |---|---|
 | Steer, go, brake | Arrow keys or WASD |
 | Map, Places, Help | M, P, ? |
-| View, Photo, Breathe | C, F, B |
+| View, Photo, Horn | C, F, H |
 
 On a phone, use the wheel and pedals on the screen.
 

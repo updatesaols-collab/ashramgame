@@ -8,8 +8,18 @@
 | Buildings, signs, walls, parking | `ashram-jeep/src/campus.js` |
 | Land heights, road surfaces, Setu Bridge | `src/ground.js` |
 | Trees, jungle, hedges | `src/nature.js` |
-| People, animals | `src/people.js` |
+| Where people and animals go | `src/people.js` |
+| Which people and clothes colours appear | `src/folk.js` |
+| Buses, vans and buggies | `src/shuttles.js` (cars and scooters: `src/vehicles.js`) |
+| How fast the jeep goes and how speed builds while the pedal is held or tapped | `src/jeep.js` (`bo` is the boost), pedal taps in `src/main.js` |
+| Icons, steering wheel, speedometer, pedals | `src/index.html`, `src/style.css` |
+| How people look: face, hair, clothes, poses | `tools/make-people.py` (needs Blender), which makes the files in `assets/people/`; sources in `assets/people/LICENCES.md` |
+| Cars, scooters, wheels | `src/vehicles.js` (shuttles: `src/traffic.js`, the jeep's shape: `src/jeep-body.js`, how it drives: `src/jeep.js`) |
+| Window frames, shared materials | `src/util.js` |
+| Flower beds, lotus pads | `src/nature.js` |
 | Guards, barriers, moving gates, speed limits | `src/security.js` |
+| Warnings, fines, stars and their amounts | `src/fines.js` |
+| Grass near the jeep; soft shade and sunbeams | `src/meadow.js`, `src/cinema.js` |
 | Shuttles, van, buses | `src/traffic.js` |
 | Sevas and what people say | `src/missions.js` |
 | Jeep and driving feel | `src/jeep.js` |
@@ -74,6 +84,7 @@ Tips:
 | `seva` | An autopilot can finish all ten sevas |
 | `drive` | The main routes are drivable without getting stuck |
 | `security` | Warnings and the stop work; the jeep never enters a person |
+| `fines` | A warning first, then fines, then the jeep is held; braking for people is never punished |
 | `traffic` | Shuttles, van and buses keep moving |
 | `terrain` | No broken shapes or heights |
 | `touch` | Phone controls respond |

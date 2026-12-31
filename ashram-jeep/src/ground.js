@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { W, SCALE, ROADS, LAKES, BRIDGE, BUILDINGS, OPEN, VM_STEPS } from '../../shared/ashram-map.js';
-import { smooth, clamp, rng, canvasTex, Builder } from './util.js';
+import { smooth, clamp, rng, canvasTex, Builder, clock } from './util.js';
 
 const [VX, VZ] = W(866, 600);
 const lakeBlobs = LAKES.flatMap(l => l.blobs.map(([x, y, r]) => [...W(x, y), r * SCALE]));
@@ -176,9 +176,9 @@ export function buildGround(scene) {
     return g;
   };
   const conc = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c3bdb4'; g.fillRect(0, 0, w, h); const R = rng(9); for (let i = 0; i < 60; i++) { const x = R() * w, y = R() * h, r = 30 + R() * 90, q = g.createRadialGradient(x, y, 0, x, y, r), d = R() < .5; q.addColorStop(0, d ? 'rgba(120,108,98,.13)' : 'rgba(255,248,238,.13)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); } noise(g, w, h, 5000, ['#8f877c', '#e6dfd4', '#a79e92'], 1.6); g.strokeStyle = 'rgba(86,76,68,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 2); g.lineTo(w, 2); g.moveTo(w * .5, 0); g.lineTo(w * .5, h); g.stroke(); }, true);
-  const mk = (tex, f, color = 0xffffff) => new THREE.MeshStandardMaterial({ map: tex, color, roughness: .95, polygonOffset: true, polygonOffsetFactor: -f, polygonOffsetUnits: -f * 4 });
+  const mk = (tex, f, color = 0xffffff) => new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 1.4, color, roughness: .88, polygonOffset: true, polygonOffsetFactor: -f, polygonOffsetUnits: -f * 4 });
   const greyTile = (() => { const s = pave.image, c = document.createElement('canvas'); c.width = s.width; c.height = s.height; const q = c.getContext('2d'); q.drawImage(s, 0, 0); const d = q.getImageData(0, 0, c.width, c.height), D = d.data; let m = 0; for (let i = 0; i < D.length; i += 4) m += (D[i] + D[i + 1] + D[i + 2]) / 3; m /= D.length / 4; for (let i = 0; i < D.length; i += 4) { const v = 178 + ((D[i] + D[i + 1] + D[i + 2]) / 3 - m) * .95; D[i] = v; D[i + 1] = v * .985; D[i + 2] = v * .955; } q.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = pave.wrapS; t.wrapT = pave.wrapT; t.repeat.copy(pave.repeat); t.colorSpace = pave.colorSpace; t.anisotropy = pave.anisotropy; return t; })(); // whitish-grey pavers
-  const mats = { grey: mk(greyTile, 3), public: mk(tar, 1.6), ashram: mk(pave, 3), walk: mk(pave, 2, 0xf0ddc4), concA: mk(conc, 3.6), concW: mk(conc, 2), edge: mk(null, .5, 0xd8c3a0), line: mk(null, 4, 0xf3e2b0) };
+  const mats = { grey: mk(greyTile, 3), public: mk(tar, 1.6), ashram: mk(pave, 3), walk: mk(pave, 2, 0xf0ddc4), concA: mk(conc, 3.6, 0xddd6cc), concW: mk(conc, 2, 0xddd6cc), edge: mk(null, .5, 0xd8c3a0), line: mk(null, 4, 0xf3e2b0) };
   const add = (g, m) => { const o = new THREE.Mesh(g, m); o.receiveShadow = true; scene.add(o); return o; };
   const lots = new Map(), lay = (g, m) => { if (!lots.has(m)) lots.set(m, []); lots.get(m).push(g); }; // one mesh per road surface
   for (const r of roads) {
@@ -220,12 +220,13 @@ export function buildGround(scene) {
   scene.add(B.build());
 
   // water
-  const water = new THREE.MeshPhysicalMaterial({ color: 0x56672f, roughness: .07, metalness: .1, transparent: true, opacity: .93, clearcoat: 1 });
+  const water = new THREE.MeshStandardMaterial({ color: 0x1f5a55, roughness: .08, metalness: 0, transparent: true, opacity: .94 }), wt = { value: 0 }; water.onBeforeCompile = s => { s.uniforms.wt = wt; // two sets of ripples crossing, green in the shallows' shade and blue-green further out
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wt;').replace('#include <normal_fragment_maps>', 'vec2 wu=vNormalMapUv;wu+=.09*vec2(sin(wu.y*2.3+wt*.05),cos(wu.x*1.9));mat2 ra=mat2(.829,.559,-.559,.829),rb=mat2(.391,-.920,.920,.391);vec2 r1=texture2D(normalMap,ra*wu*.61+wt*vec2(.012,.007)).xy*2.-1.,r2=texture2D(normalMap,rb*wu*1.37-wt*vec2(.019,-.013)).xy*2.-1.,r3=texture2D(normalMap,wu*2.93+wt*vec2(-.03,.026)).xy*2.-1.;float far=smoothstep(110.,12.,length(vViewPosition));vec3 mapN=normalize(vec3((r1*.15+r2*.13+r3*.12*far)*(.3+.7*far),1.));normal=normalize(tbn*mapN);').replace('#include <opaque_fragment>', 'float fr=pow(1.-max(dot(normal,normalize(vViewPosition)),0.),3.);outgoingLight=mix(outgoingLight*.8+vec3(.004,.03,.03),outgoingLight,fr);\n#include <opaque_fragment>'); };
   const wn = canvasTex(256, 256, (g) => { const im = g.createImageData(256, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const i = (y * 256 + x) * 4, k = Math.PI / 128; im.data[i] = 128 + 40 * Math.sin(x * k * 5 + 2 * Math.sin(y * k * 3)); im.data[i + 1] = 128 + 40 * Math.sin(y * k * 6 + 2 * Math.cos(x * k * 4)); im.data[i + 2] = 235; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }, true); wn.colorSpace = THREE.NoColorSpace; wn.repeat.set(6, 6); water.normalMap = wn; water.normalScale.set(.11, .11);
   for (const l of LAKES) { const c = l.blobs.map(b => W(b[0], b[1])), x = c.reduce((s, q) => s + q[0], 0) / 3, z = c.reduce((s, q) => s + q[1], 0) / 3; const m = new THREE.Mesh(new THREE.PlaneGeometry(130, 90), water); m.rotation.x = -Math.PI / 2; m.position.set(x, waterY(x, z), z); 
     // clip the plane to the lake outline
     const g = new THREE.BufferGeometry(), v = [], uvs = []; for (let i = -70; i < 70; i += 2) for (let j = -50; j < 50; j += 2) if (lakeDist(x + i + 1, z + j + 1) < 1.5) { v.push(i, 0, j, i, 0, j + 2, i + 2, 0, j, i + 2, 0, j, i, 0, j + 2, i + 2, 0, j + 2); for (const q of [[0, 0], [0, 2], [2, 0], [2, 0], [0, 2], [2, 2]]) uvs.push((i + q[0]) / 60, (j + q[1]) / 60); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.computeVertexNormals(); m.geometry = g; m.rotation.x = 0; scene.add(m); }
-  return { tick: t => { wn.offset.set(t * .012, t * .009); } };
+  return { tick: t => { wt.value = clock.value = t; } };
 }
 export const waterY = x => x > 150 ? -.75 - SINK : -.75 - RSINK; // Guru Paduka Vanam's lake is the lower one

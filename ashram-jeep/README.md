@@ -14,8 +14,14 @@ A gentle open-jeep driving game set in the Art of Living Bangalore Ashram.
 | `src/ground.js` | Terrain, roads, Setu Bridge |
 | `src/jeep.js` | Jeep model and driving feel |
 | `src/people.js` | Walkers, cows, dogs, peacocks, satsang gathering |
+| `src/folk.js` | The people: seven Blender-made models in many clothes colours |
+| `src/shuttles.js` | Bus, van and buggy bodies |
+| `tools/make-people.py` | Makes the people in Blender |
 | `src/traffic.js` | Shuttle buggies, van and buses |
 | `src/security.js` | Gate and venue guards, barriers, speed limits, warnings, patrol car |
+| `src/fines.js` | Warnings, fines and careful-driving stars. Change the amounts here |
+| `src/meadow.js` | Grass blades near the jeep, drifting pollen (Graphics: Best) |
+| `src/cinema.js` | Soft shade in corners and sunbeams (Graphics: Best) |
 | `src/nature.js` | Trees, grass, flowers, birds |
 | `src/festival.js` | Deepavali evening |
 

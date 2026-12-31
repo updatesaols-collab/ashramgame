@@ -16,7 +16,7 @@ This is the memory of the project: what the owner described, and where it was bu
 - After the washroom the road goes down to the right to Gate 4.
 
 ## The climb to the Mantap
-- Divine Services Hall is on the right, with a decorative wall before it. Its lower floor has the Pharmacy, Maintenance Office and Sumeru Holidays.
+- Divine Services Hall is on the right, with a decorative wall before it. The wall starts right beside the Information dome, almost touching it (1620, 711), bends round the corner and follows the road. Its lower floor has the Pharmacy, Maintenance Office and Sumeru Holidays.
 - The left turn climbs to Madhurya and the upper Vishala Cafe (brown timber).
 - Beyond the cafe: washroom, residence, Trust Office, and Kaveri Office, which is also the Secretary Office. The road ends at Yogini.
 - Saraswati Hall is smaller and lower than the Trust Office. An amphitheatre lies below Kaveri Office, with an office under it.
@@ -49,7 +49,7 @@ Driving away from Gate 3 on Kutir Road:
 1. The public road goes down.
 2. An open side road on the right, with no gate. It leads to the cottages **(assumed)**.
 3. About 100 m on, **Radha Kunj Gate**, level with the road.
-4. **Panchakarma Wellness Center** on the right, facing the main road.
+4. **Panchakarma Wellness Center** on the right, facing the main road. Its name hangs under the porch roof, above the door.
 5. **Gaushala Gate** (not "Gurukul Gate"), slightly below the road. The area inside is flat, not uphill.
 
 ## Around the campus

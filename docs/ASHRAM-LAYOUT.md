@@ -75,10 +75,10 @@ The owner sent the official visitor map ("Not to Scale") and 31 photos. Built in
 - **Bus yard** (1500, 985), with yellow and cream buses, on its own short lane off the road.
 - **Solar panels** on Yagnashala D, Vasuki, Aparna, Padmini and Publication.
 - **Gate 6** (1433, 392) is in use, on the road between Yagnashala C and D.
-- **Shakti Kutir** (570, 1292) **(assumed place)**: seen from the road, with guards at a closed gate. Nobody goes in without an appointment from the Secretary Office at Kaveri.
+- **Shakti Kutir** (570, 1292) **(assumed place)**: seen from the road, with guards at a closed gate. Nobody goes in without an appointment from the Secretary Office at Kaveri. At the veranda the wait is 8 seconds (`CALL` in `src/main.js`), then you are called in without pressing anything.
 - **Hattishala** (684, 313): the elephants, on the right of the Radha Kunj mantap, across Radha Kunj Road. **Horses** (430, 78) are near the Gaushala. Peacocks walk near the Gaushala and Gurukul. Birds are everywhere.
 - **Rooms people can enter**, all from the owner's photos: Annapoorna dining hall (with food-serving seva), Dhyan Mandir, Reception, the School of Yoga hall, the upper Vishala Cafe.
-- **Darshan**: sometimes Gurudev comes by. Vehicles are parked at the side and people wait with folded hands. The game shows a closed white car, never a figure of Gurudev.
+- **Darshan**: sometimes Gurudev comes by. Vehicles are parked at the side and people wait with folded hands. The game shows a closed white car, never a figure of Gurudev. One namaste ends it: you step aside if you are in the lane, and the cars drive on.
 
 ## Main levels
 

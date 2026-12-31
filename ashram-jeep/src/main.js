@@ -34,7 +34,11 @@ const $ = s => document.querySelector(s), body = document.body, KEY = 'ashram-je
 const fresh = () => ({ plan: null, done: {}, count: 0, tourAt: 0, seen: {}, diyas: [], calm: 100, dues: 0, slips: 0, warned: {}, stars: {}, points: 0, runs: 0, goals: [] }); let S = fresh(); try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); S = { ...S, ...o }; if (o.done && o.points == null) { S.runs = Object.keys(o.done).length; S.points = S.runs * 25 + S.diyas.length; } } catch {}
 if (S.m != null) { OLD_ORDER.slice(0, S.m).forEach(k => { S.done[k] = 1; }); S.stars = Object.fromEntries(Object.entries(S.stars).map(([k, v]) => [OLD_ORDER[k] || k, v])); if (S.m > 0 && S.m < OLD_ORDER.length) S.plan = OLD_ORDER.slice(S.m); delete S.m; } // a game saved before you could choose
 if (!RULES.fines) S.dues = 0;
-if (location.pathname.startsWith('/games/')) document.querySelectorAll('#hub,a.hub').forEach(e => { e.hidden = false; }); // on the Creative Hub: a way back to its Games page
+if (location.pathname.startsWith('/games/')) { // on the Creative Hub: a way back to its Games page, and the Hub's play counter
+  document.querySelectorAll('#hub,a.hub').forEach(e => { e.hidden = false; });
+  window.hubGame = { progress: () => ({ points: S.points || 0, sevas: S.runs || 0, diyas: (S.diyas || []).length }) }; // read by the Hub's /games/hub-track.js: how far this player has got
+  const t = document.createElement('script'); t.src = '/games/hub-track.js'; t.defer = true; document.head.append(t);
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 if (matchMedia('(pointer:coarse)').matches) body.classList.add('touch');
 
